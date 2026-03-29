@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loading...</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --accent: #c4616b;
+      --accent-light: #fdf3f3;
+      --accent-dark: #8f3d45;
+      --accent-mid: #d98990;
+      --text: #1a1a1a;
+      --muted: #6b5a5b;
+      --bg: #ffffff;
+      --surface: #fdf9f9;
+      --nav-bg: #ffffff;
+      --hero-pattern: radial-gradient(ellipse at 80% 20%, #f9d7da 0%, transparent 60%);
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'DM Sans', system-ui, sans-serif;
+      --radius: 12px;
+      --radius-sm: 6px;
+      --border: rgba(0,0,0,0.08);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--text);
+      cursor: pointer;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links li a {
+      font-size: 0.875rem;
+      font-weight: 400;
+      color: var(--muted);
+      transition: color 0.2s;
+      cursor: pointer;
+    }
+
+    .nav-links li a:hover,
+    .nav-links li a.active { color: var(--accent); }
+
+    .nav-cta {
+      background: var(--accent);
+      color: #fff !important;
+      padding: 0.5rem 1.25rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem !important;
+      font-weight: 500 !important;
+      transition: background 0.2s, transform 0.15s !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent-dark) !important;
+      color: #fff !important;
+      transform: translateY(-1px);
+    }
+
+    .nav-mobile-btn {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      color: var(--text);
+    }
+
+    /* ── MOBILE NAV ── */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 64px; left: 0; right: 0;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 1.5rem 2rem;
+      z-index: 99;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { font-size: 1rem; color: var(--muted); padding: 0.5rem 0; border-bottom: 1px solid var(--border); cursor: pointer; }
+    .mobile-menu a:last-child { border-bottom: none; }
+
+    /* ── PAGE ── */
+    #app { padding-top: 64px; }
+    .page { animation: fadeIn 0.35s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ── SECTIONS ── */
+    section { padding: 5rem 0; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+    .container-sm { max-width: 780px; margin: 0 auto; padding: 0 2rem; }
+
+    /* ── SECTION HEADER ── */
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-heading {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--text);
+      margin-bottom: 1rem;
+    }
+
+    .section-sub {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 540px;
+      line-height: 1.7;
+    }
+
+    .section-header { margin-bottom: 3.5rem; }
+    .section-header.centered { text-align: center; }
+    .section-header.centered .section-sub { margin: 0 auto; }
+
+    /* ── BUTTONS ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.75rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 500;
+      font-family: var(--sans);
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.12); }
+
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { background: var(--surface); border-color: var(--accent); color: var(--accent); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: calc(100vh - 64px);
+      display: flex;
+      align-items: center;
+      background: var(--hero-pattern), var(--bg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      width: 100%;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent-light);
+      color: var(--accent-dark);
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.4rem 1rem;
+      border-radius: 99px;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-badge::before { content: '✦'; font-size: 0.65rem; }
+
+    .hero-h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+      color: var(--text);
+    }
+
+    .hero-h1 em { font-style: italic; color: var(--accent); }
+
+    .hero-p {
+      font-size: 1.05rem;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 2.5rem;
+      max-width: 440px;
+    }
+
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .hero-stats {
+      display: flex;
+      gap: 2rem;
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .hero-stat-num {
+      font-family: var(--serif);
+      font-size: 1.75rem;
+      font-weight: 500;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 0.25rem;
+    }
+
+    .hero-stat-label { font-size: 0.8rem; color: var(--muted); }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .hero-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+    }
+
+    .hero-card-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 0.5rem; }
+    .hero-card-val { font-family: var(--serif); font-size: 1.35rem; color: var(--text); }
+    .hero-card-sub { font-size: 0.85rem; color: var(--muted); margin-top: 0.25rem; }
+    .hero-card-accent {
+      display: inline-block;
+      background: var(--accent-light);
+      color: var(--accent-dark);
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.25rem 0.75rem;
+      border-radius: 99px;
+      margin-top: 0.75rem;
+    }
+
+    /* ── SERVICES GRID ── */
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      cursor: pointer;
+    }
+
+    .service-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); border-color: var(--accent-mid); }
+
+    .service-icon {
+      width: 44px; height: 44px;
+      background: var(--accent-light);
+      color: var(--accent);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .service-title { font-family: var(--serif); font-size: 1.2rem; font-weight: 500; margin-bottom: 0.5rem; color: var(--text); }
+    .service-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.65; margin-bottom: 1rem; }
+    .service-price { font-size: 0.9rem; font-weight: 500; color: var(--accent); }
+
+    /* ── ABOUT ── */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .about-img-wrap { position: relative; }
+
+    .about-img-placeholder {
+      width: 100%;
+      aspect-ratio: 4/5;
+      background: var(--accent-light);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      color: var(--accent-mid);
+    }
+
+    .about-tag {
+      position: absolute;
+      bottom: 1.5rem;
+      left: -1.5rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+
+    .about-tag-num { font-family: var(--serif); font-size: 1.5rem; font-weight: 500; color: var(--accent); margin-bottom: 0.15rem; }
+    .about-tag-text { font-size: 0.8rem; color: var(--muted); }
+
+    .about-credentials { list-style: none; margin: 1.5rem 0; }
+    .about-credentials li {
+      display: flex; align-items: flex-start; gap: 0.75rem;
+      font-size: 0.9rem; color: var(--muted);
+      padding: 0.5rem 0; border-bottom: 1px solid var(--border);
+    }
+    .about-credentials li::before { content: '◎'; color: var(--accent); font-size: 0.75rem; margin-top: 0.2rem; flex-shrink: 0; }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+
+    .testimonial-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+    }
+
+    .testimonial-stars { color: var(--accent); margin-bottom: 1rem; font-size: 0.9rem; letter-spacing: 2px; }
+
+    .testimonial-text {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.7;
+      color: var(--text);
+      margin-bottom: 1.5rem;
+    }
+
+    .testimonial-author { display: flex; align-items: center; gap: 0.75rem; }
+
+    .testimonial-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--accent-light);
+      color: var(--accent-dark);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 500; font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .testimonial-name { font-size: 0.9rem; font-weight: 500; color: var(--text); }
+    .testimonial-role { font-size: 0.8rem; color: var(--muted); }
+    .testimonial-program {
+      display: inline-block;
+      background: var(--accent-light);
+      color: var(--accent-dark);
+      font-size: 0.72rem; font-weight: 500;
+      padding: 0.2rem 0.6rem;
+      border-radius: 99px;
+      margin-top: 0.35rem;
+    }
+
+    /* ── CTA BAND ── */
+    .cta-band { background: var(--accent); color: #fff; text-align: center; padding: 5rem 0; }
+    .cta-band .section-label { color: rgba(255,255,255,0.7); }
+    .cta-band .section-heading { color: #fff; }
+    .cta-band p { color: rgba(255,255,255,0.8); max-width: 480px; margin: 0 auto 2.5rem; font-size: 1rem; }
+
+    .btn-white { background: #fff; color: var(--accent); }
+    .btn-white:hover { background: var(--accent-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+
+    .btn-outline-white { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.4); }
+    .btn-outline-white:hover { background: rgba(255,255,255,0.1); }
+
+    /* ── SERVICES FULL ── */
+    .services-full-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+
+    .service-full-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      transition: border-color 0.2s;
+    }
+
+    .service-full-card:hover { border-color: var(--accent-mid); }
+    .service-full-card.featured { border-color: var(--accent); position: relative; }
+
+    .service-featured-badge {
+      position: absolute; top: -0.75rem; left: 2rem;
+      background: var(--accent); color: #fff;
+      font-size: 0.72rem; font-weight: 500;
+      padding: 0.25rem 0.75rem; border-radius: 99px;
+      letter-spacing: 0.06em;
+    }
+
+    .service-full-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.25rem; }
+    .service-full-price { font-family: var(--serif); font-size: 1.5rem; font-weight: 500; color: var(--accent); }
+    .service-full-meta { font-size: 0.8rem; color: var(--muted); margin-top: 0.25rem; }
+    .service-full-desc { font-size: 0.95rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.5rem; }
+
+    .service-includes { list-style: none; margin-bottom: 2rem; }
+    .service-includes li {
+      display: flex; align-items: center; gap: 0.6rem;
+      font-size: 0.875rem; color: var(--muted);
+      padding: 0.35rem 0;
+    }
+    .service-includes li::before { content: '✓'; color: var(--accent); font-weight: 500; }
+
+    /* ── ABOUT FULL ── */
+    .about-full-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 5rem; align-items: start; }
+    .about-sticky { position: sticky; top: 5rem; }
+
+    .about-values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 4rem; }
+
+    .value-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.75rem; }
+    .value-icon { font-size: 1.5rem; color: var(--accent); margin-bottom: 1rem; }
+    .value-title { font-family: var(--serif); font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--text); }
+    .value-desc { font-size: 0.875rem; color: var(--muted); line-height: 1.65; }
+
+    .bio-block { margin-bottom: 1.5rem; font-size: 1rem; color: var(--muted); line-height: 1.8; }
+    .bio-block:first-child { font-family: var(--serif); font-size: 1.2rem; font-weight: 300; color: var(--text); line-height: 1.7; }
+
+    /* ── BLOG ── */
+    .blog-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+
+    .blog-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem;
+      cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .blog-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
+
+    .blog-tag {
+      display: inline-block;
+      background: var(--accent-light); color: var(--accent-dark);
+      font-size: 0.72rem; font-weight: 500;
+      padding: 0.25rem 0.75rem; border-radius: 99px;
+      margin-bottom: 1rem; letter-spacing: 0.06em;
+    }
+
+    .blog-title { font-family: var(--serif); font-size: 1.3rem; font-weight: 500; line-height: 1.3; margin-bottom: 0.75rem; color: var(--text); }
+    .blog-excerpt { font-size: 0.9rem; color: var(--muted); line-height: 1.65; margin-bottom: 1.25rem; }
+    .blog-meta { display: flex; gap: 1rem; font-size: 0.8rem; color: var(--muted); }
+
+    /* ── CONTACT ── */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 5rem; align-items: start; }
+
+    .contact-info-item { display: flex; gap: 1rem; padding: 1.25rem 0; border-bottom: 1px solid var(--border); }
+
+    .contact-info-icon {
+      width: 36px; height: 36px;
+      background: var(--accent-light); border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; flex-shrink: 0; color: var(--accent);
+    }
+
+    .contact-info-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 0.2rem; }
+    .contact-info-val { font-size: 0.95rem; color: var(--text); }
+
+    .contact-form { display: flex; flex-direction: column; gap: 1.25rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-label { font-size: 0.8rem; font-weight: 500; color: var(--text); }
+
+    .form-input {
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem; font-family: var(--sans);
+      background: var(--bg); color: var(--text);
+      transition: border-color 0.2s; outline: none;
+    }
+
+    .form-input:focus { border-color: var(--accent); }
+    textarea.form-input { min-height: 140px; resize: vertical; }
+    select.form-input { cursor: pointer; }
+
+    .social-links { display: flex; gap: 0.75rem; margin-top: 2rem; }
+
+    .social-link {
+      width: 38px; height: 38px;
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted); font-size: 0.85rem;
+      transition: all 0.2s;
+    }
+
+    .social-link:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+
+    /* ── FOOTER ── */
+    footer { background: var(--surface); border-top: 1px solid var(--border); padding: 3rem 0; }
+
+    .footer-inner { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 3rem; }
+
+    .footer-logo { font-family: var(--serif); font-size: 1.25rem; margin-bottom: 0.75rem; color: var(--text); }
+    .footer-tagline { font-size: 0.875rem; color: var(--muted); line-height: 1.65; }
+
+    .footer-heading { font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text); margin-bottom: 1rem; }
+
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer-links li a { font-size: 0.875rem; color: var(--muted); cursor: pointer; transition: color 0.2s; }
+    .footer-links li a:hover { color: var(--accent); }
+
+    .footer-bottom {
+      margin-top: 3rem; padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.8rem; color: var(--muted);
+    }
+
+    /* ── THEME SWITCHER ── */
+    .theme-switcher { position: fixed; bottom: 2rem; right: 2rem; z-index: 200; }
+
+    .theme-toggle-btn {
+      background: var(--accent); color: #fff; border: none;
+      width: 48px; height: 48px; border-radius: 50%;
+      cursor: pointer; font-size: 1.1rem;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.2s;
+    }
+
+    .theme-toggle-btn:hover { transform: scale(1.1); }
+
+    .theme-panel {
+      display: none;
+      position: absolute; bottom: 56px; right: 0;
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1rem; width: 200px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+    }
+
+    .theme-panel.open { display: block; }
+    .theme-panel-title { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 0.75rem; }
+
+    .theme-option {
+      display: flex; align-items: center; gap: 0.75rem;
+      padding: 0.5rem 0.75rem; border-radius: var(--radius-sm);
+      cursor: pointer; transition: background 0.15s;
+      font-size: 0.875rem; color: var(--text);
+    }
+
+    .theme-option:hover { background: var(--surface); }
+    .theme-option.active { background: var(--accent-light); color: var(--accent-dark); font-weight: 500; }
+
+    .theme-swatch { width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0; border: 2px solid rgba(0,0,0,0.08); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero-inner, .about-grid, .about-full-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .hero-visual { display: none; }
+      .services-grid, .testimonials-grid, .services-full-grid { grid-template-columns: 1fr; }
+      .about-values-grid, .blog-grid { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+      .nav-mobile-btn { display: flex; }
+      .form-row { grid-template-columns: 1fr; }
+      .about-tag { left: 0; }
+      .about-sticky { position: static; }
+    }
+
+    @media (max-width: 600px) {
+      section { padding: 3.5rem 0; }
+      .hero { min-height: auto; padding: 4rem 0; }
+      .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <div class="nav-logo" onclick="navigate('home')" id="nav-logo">✦</div>
+  <ul class="nav-links" id="nav-links"></ul>
+  <button class="nav-mobile-btn" onclick="toggleMobile()" aria-label="Menu">
+    <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+      <line x1="3" y1="6" x2="19" y2="6"/>
+      <line x1="3" y1="12" x2="19" y2="12"/>
+      <line x1="3" y1="18" x2="19" y2="18"/>
+    </svg>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu"></div>
+
+<!-- APP -->
+<div id="app"></div>
+
+<!-- FOOTER -->
+<footer id="site-footer"></footer>
+
+<!-- THEME SWITCHER -->
+<div class="theme-switcher">
+  <div class="theme-panel" id="theme-panel"></div>
+  <button class="theme-toggle-btn" onclick="toggleTheme()" title="Change color theme">◑</button>
+</div>
+
+<script>
+let config = {};
+let currentPage = 'home';
+let themeOpen = false;
+let mobileOpen = false;
+
+async function init() {
+  try {
+    const res = await fetch('config.json');
+    config = await res.json();
+  } catch(e) {
+    console.warn('Could not load config.json, using defaults');
+    config = getDefaultConfig();
+  }
+  applyTheme(config.theme.preset);
+  buildNav();
+  buildFooter();
+  buildThemePanel();
+  navigate('home');
+}
+
+function applyTheme(preset) {
+  const t = config.theme.presets[preset];
+  if(!t) return;
+  const r = document.documentElement;
+  r.style.setProperty('--accent', t.accent);
+  r.style.setProperty('--accent-light', t.accentLight);
+  r.style.setProperty('--accent-dark', t.accentDark);
+  r.style.setProperty('--accent-mid', t.accentMid);
+  r.style.setProperty('--text', t.text);
+  r.style.setProperty('--muted', t.muted);
+  r.style.setProperty('--bg', t.bg);
+  r.style.setProperty('--surface', t.surface);
+  r.style.setProperty('--nav-bg', t.navBg);
+  r.style.setProperty('--hero-pattern', t.heroPattern);
+  config.theme.preset = preset;
+  document.querySelectorAll('.theme-option').forEach(el => {
+    el.classList.toggle('active', el.dataset.theme === preset);
+  });
+}
+
+function buildNav() {
+  document.title = config.site.title;
+  document.getElementById('nav-logo').textContent = config.site.logo;
+  const ul = document.getElementById('nav-links');
+  const mob = document.getElementById('mobile-menu');
+  ul.innerHTML = '';
+  mob.innerHTML = '';
+  config.nav.links.forEach(link => {
+    const li = document.createElement('li');
+    li.innerHTML = `<a onclick="navigate('${link.page}')" id="nav-${link.page}">${link.label}</a>`;
+    ul.appendChild(li);
+    const ma = document.createElement('a');
+    ma.textContent = link.label;
+    ma.onclick = () => { navigate(link.page); toggleMobile(); };
+    mob.appendChild(ma);
+  });
+  const cta = document.createElement('li');
+  cta.innerHTML = `<a href="${config.site.bookingLink}" target="_blank" class="nav-cta">${config.nav.ctaLabel}</a>`;
+  ul.appendChild(cta);
+}
+
+function buildFooter() {
+  const f = document.getElementById('site-footer');
+  const social = config.contact.social;
+  const socialLinks = Object.entries(social).filter(([k,v]) => v).map(([k,v]) => `
+    <a href="${v}" target="_blank" class="social-link" title="${k}">
+      ${k === 'instagram' ? 'IG' : k === 'facebook' ? 'FB' : k === 'pinterest' ? 'PT' : k === 'linkedin' ? 'LI' : k.toUpperCase().slice(0,2)}
+    </a>`).join('');
+  f.innerHTML = `
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-logo">${config.site.logo}</div>
+          <p class="footer-tagline">${config.footer.tagline}</p>
+          <div class="social-links" style="margin-top:1.5rem">${socialLinks}</div>
+        </div>
+        <div>
+          <div class="footer-heading">Pages</div>
+          <ul class="footer-links">
+            ${config.nav.links.map(l => `<li><a onclick="navigate('${l.page}')">${l.label}</a></li>`).join('')}
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Programs</div>
+          <ul class="footer-links">
+            ${config.services.items.slice(0,4).map(s => `<li><a onclick="navigate('services')">${s.title}</a></li>`).join('')}
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Contact</div>
+          <ul class="footer-links">
+            <li><a href="mailto:${config.contact.email}">${config.contact.email}</a></li>
+            <li><a href="tel:${config.contact.phone}">${config.contact.phone}</a></li>
+            <li style="color:var(--muted);font-size:0.875rem">${config.contact.location}</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>${config.footer.copyright}</span>
+        <span>${config.site.title} · Built with love</span>
+      </div>
+    </div>`;
+}
+
+function buildThemePanel() {
+  const panel = document.getElementById('theme-panel');
+  panel.innerHTML = `<div class="theme-panel-title">Color theme</div>` +
+    Object.entries(config.theme.presets).map(([key, t]) => `
+      <div class="theme-option ${key === config.theme.preset ? 'active' : ''}"
+           data-theme="${key}" onclick="applyTheme('${key}')">
+        <div class="theme-swatch" style="background:${t.accent}"></div>
+        ${t.name}
+      </div>`).join('');
+}
+
+function toggleTheme() {
+  themeOpen = !themeOpen;
+  document.getElementById('theme-panel').classList.toggle('open', themeOpen);
+}
+
+function toggleMobile() {
+  mobileOpen = !mobileOpen;
+  document.getElementById('mobile-menu').classList.toggle('open', mobileOpen);
+}
+
+document.addEventListener('click', e => {
+  if(!e.target.closest('.theme-switcher') && themeOpen) {
+    themeOpen = false;
+    document.getElementById('theme-panel').classList.remove('open');
+  }
+});
+
+function navigate(page) {
+  currentPage = page;
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  const activeLink = document.getElementById(`nav-${page}`);
+  if(activeLink) activeLink.classList.add('active');
+  const app = document.getElementById('app');
+  app.innerHTML = '';
+  const div = document.createElement('div');
+  div.className = 'page';
+  div.innerHTML = renderPage(page);
+  app.appendChild(div);
+  window.scrollTo(0, 0);
+}
+
+function stars(n) { return '★'.repeat(n) + '☆'.repeat(5-n); }
+function initials(name) { return name.split(' ').map(w => w[0]).join('').slice(0,2).toUpperCase(); }
+
+function renderPage(page) {
+  switch(page) {
+    case 'home': return renderHome();
+    case 'about': return renderAbout();
+    case 'services': return renderServices();
+    case 'testimonials': return renderTestimonials();
+    case 'blog': return renderBlog();
+    case 'contact': return renderContact();
+    default: return renderHome();
+  }
+}
+
+/* ── HOME ── */
+function renderHome() {
+  const h = config.home.hero;
+  const lines = h.headline.split('\n');
+  const featuredSvcs = config.home.featuredServices.map(i => config.services.items[i]);
+  const featuredTests = config.testimonials.items.slice(0, config.home.testimonialCount);
+
+  return `
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-inner">
+          <div>
+            <div class="hero-badge">${h.badge}</div>
+            <h1 class="hero-h1">${lines.map((l,i) => i===1?`<em>${l}</em>`:l).join('<br>')}</h1>
+            <p class="hero-p">${h.subheadline}</p>
+            <div class="hero-btns">
+              <a href="${config.site.bookingLink}" target="_blank" class="btn btn-primary">${h.primaryCta}</a>
+              <button class="btn btn-outline" onclick="navigate('services')">${h.secondaryCta}</button>
+            </div>
+            <div class="hero-stats">
+              ${h.stats.map(s => `
+                <div>
+                  <div class="hero-stat-num">${s.number}</div>
+                  <div class="hero-stat-label">${s.label}</div>
+                </div>`).join('')}
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="hero-card">
+              <div class="hero-card-label">Signature program</div>
+              <div class="hero-card-val">${config.services.items[0].title}</div>
+              <div class="hero-card-sub">${config.services.items[0].duration} · ${config.services.items[0].sessions}</div>
+              <div class="hero-card-accent">${config.services.items[0].price}</div>
+            </div>
+            <div class="hero-card">
+              <div class="hero-card-label">Most requested</div>
+              <div class="hero-card-val">${config.services.items[1].title}</div>
+              <div class="hero-card-sub">${config.services.items[1].duration} · ${config.services.items[1].sessions}</div>
+              <div class="hero-card-accent">${config.services.items[1].price}</div>
+            </div>
+            <div class="hero-card" style="background:var(--accent-light);border-color:var(--accent-mid)">
+              <div class="hero-card-label" style="color:var(--accent)">Start here</div>
+              <div class="hero-card-val">${config.services.items[4].title}</div>
+              <div class="hero-card-sub" style="color:var(--accent)">30 minutes · No pressure</div>
+              <div class="hero-card-accent" style="background:var(--accent);color:#fff">${config.services.items[4].price}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES PREVIEW -->
+    <section style="background:var(--surface)">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label">Programs</div>
+          <h2 class="section-heading">${config.services.heading}</h2>
+          <p class="section-sub">${config.services.subheading}</p>
+        </div>
+        <div class="services-grid">
+          ${featuredSvcs.map(s => `
+            <div class="service-card" onclick="navigate('services')">
+              <div class="service-icon">${s.icon}</div>
+              <div class="service-title">${s.title}</div>
+              <p class="service-desc">${s.description.slice(0,120)}...</p>
+              <div class="service-price">${s.price}</div>
+            </div>`).join('')}
+        </div>
+        <div style="text-align:center;margin-top:2.5rem">
+          <button class="btn btn-outline" onclick="navigate('services')">View all programs →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT PREVIEW -->
+    <section>
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-img-wrap">
+            <div class="about-img-placeholder" id="about-img">🌱</div>
+            <div class="about-tag">
+              <div class="about-tag-num">${config.home.hero.stats[0].number}</div>
+              <div class="about-tag-text">${config.home.hero.stats[0].label}</div>
+            </div>
+          </div>
+          <div>
+            <div class="section-label">About</div>
+            <h2 class="section-heading">${config.about.heading}</h2>
+            <p style="font-family:var(--serif);font-size:1.1rem;font-weight:300;color:var(--text);line-height:1.75;margin-bottom:1.25rem;">${config.about.bio1}</p>
+            <p style="font-size:0.95rem;color:var(--muted);line-height:1.75;margin-bottom:2rem;">${config.about.bio2}</p>
+            <ul class="about-credentials">
+              ${config.about.credentials.map(c => `<li>${c}</li>`).join('')}
+            </ul>
+            <button class="btn btn-primary" onclick="navigate('about')" style="margin-top:1.5rem">My full story →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section style="background:var(--surface)">
+      <div class="container">
+        <div class="section-header centered">
+          <div class="section-label">Client Stories</div>
+          <h2 class="section-heading">${config.testimonials.heading}</h2>
+          <p class="section-sub">${config.testimonials.subheading}</p>
+        </div>
+        <div class="testimonials-grid">
+          ${featuredTests.map(t => `
+            <div class="testimonial-card">
+              <div class="testimonial-stars">${stars(t.stars)}</div>
+              <p class="testimonial-text">"${t.text}"</p>
+              <div class="testimonial-author">
+                <div class="testimonial-avatar">${initials(t.name)}</div>
+                <div>
+                  <div class="testimonial-name">${t.name}</div>
+                  <div class="testimonial-role">${t.role} · ${t.location}</div>
+                  <div class="testimonial-program">${t.program}</div>
+                </div>
+              </div>
+            </div>`).join('')}
+        </div>
+        <div style="text-align:center;margin-top:2.5rem">
+          <button class="btn btn-outline" onclick="navigate('testimonials')">Read all stories →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA BAND -->
+    <div class="cta-band">
+      <div class="container">
+        <div class="section-label">Ready?</div>
+        <h2 class="section-heading" style="margin-bottom:1rem">Your body deserves better than another diet</h2>
+        <p>Book a free 30-minute call. We'll talk about what hasn't worked, what your body actually needs, and what working together could look like.</p>
+        <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+          <a href="${config.site.bookingLink}" target="_blank" class="btn btn-white">${config.site.bookingLabel}</a>
+          <button class="btn btn-outline-white" onclick="navigate('contact')">Send a message</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+/* ── ABOUT ── */
+function renderAbout() {
+  return `
+    <section>
+      <div class="container">
+        <div class="about-full-grid">
+          <div class="about-sticky">
+            <div class="about-img-placeholder" style="font-size:6rem;">🌱</div>
+            <div style="margin-top:1.5rem">
+              <div style="font-family:var(--serif);font-size:1.4rem;color:var(--text)">${config.about.name}</div>
+              <div style="font-size:0.875rem;color:var(--muted);margin-bottom:1.25rem">${config.about.role}</div>
+              <ul class="about-credentials">
+                ${config.about.credentials.map(c => `<li>${c}</li>`).join('')}
+              </ul>
+              <a href="${config.site.bookingLink}" target="_blank" class="btn btn-primary" style="margin-top:1.5rem;width:100%;justify-content:center">${config.site.bookingLabel}</a>
+            </div>
+          </div>
+          <div>
+            <div class="section-label">My story</div>
+            <h1 class="section-heading">${config.about.heading}</h1>
+            <p class="bio-block">${config.about.bio1}</p>
+            <p class="bio-block">${config.about.bio2}</p>
+            <p class="bio-block">${config.about.bio3}</p>
+            <div style="margin-top:3rem">
+              <div class="section-label" style="margin-bottom:1.5rem">What I believe in</div>
+              <div style="display:flex;flex-direction:column;gap:1rem">
+                ${config.about.values.map(v => `
+                  <div class="value-card" style="display:flex;align-items:flex-start;gap:1.25rem">
+                    <div class="value-icon" style="flex-shrink:0;font-size:1.25rem;margin-bottom:0">${v.icon}</div>
+                    <div>
+                      <div class="value-title">${v.label}</div>
+                      <div class="value-desc">${v.description}</div>
+                    </div>
+                  </div>`).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="cta-band">
+      <div class="container">
+        <h2 class="section-heading" style="margin-bottom:1rem">Ready to eat freely again?</h2>
+        <p>Let's start with a free 30-minute call — no diets, no judgment, just an honest conversation.</p>
+        <a href="${config.site.bookingLink}" target="_blank" class="btn btn-white">${config.site.bookingLabel}</a>
+      </div>
+    </div>`;
+}
+
+/* ── SERVICES ── */
+function renderServices() {
+  return `
+    <section>
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label">Programs</div>
+          <h1 class="section-heading">${config.services.heading}</h1>
+          <p class="section-sub">${config.services.subheading}</p>
+        </div>
+        <div class="services-full-grid">
+          ${config.services.items.map((s, i) => `
+            <div class="service-full-card ${i === 0 ? 'featured' : ''}">
+              ${i === 0 ? '<div class="service-featured-badge">Signature program</div>' : ''}
+              <div class="service-full-header">
+                <div>
+                  <div class="service-icon" style="width:36px;height:36px;font-size:1rem;margin-bottom:0.75rem">${s.icon}</div>
+                  <div class="service-title" style="font-size:1.3rem">${s.title}</div>
+                </div>
+                <div style="text-align:right">
+                  <div class="service-full-price">${s.price}</div>
+                  <div class="service-full-meta">${s.duration} · ${s.sessions}</div>
+                </div>
+              </div>
+              <p class="service-full-desc">${s.description}</p>
+              <ul class="service-includes">
+                ${s.includes.map(item => `<li>${item}</li>`).join('')}
+              </ul>
+              <a href="${config.site.bookingLink}" target="_blank" class="btn ${i === 0 ? 'btn-primary' : 'btn-outline'}" style="width:100%;justify-content:center">
+                ${s.price === 'Free' ? 'Book free call' : 'Get started'}
+              </a>
+            </div>`).join('')}
+        </div>
+      </div>
+    </section>
+    <div class="cta-band">
+      <div class="container">
+        <h2 class="section-heading" style="margin-bottom:1rem">Not sure which program fits you?</h2>
+        <p>Let's talk it through on a free 30-minute call. No pressure, no commitment — just clarity.</p>
+        <a href="${config.site.bookingLink}" target="_blank" class="btn btn-white">${config.site.bookingLabel}</a>
+      </div>
+    </div>`;
+}
+
+/* ── TESTIMONIALS ── */
+function renderTestimonials() {
+  return `
+    <section>
+      <div class="container">
+        <div class="section-header centered">
+          <div class="section-label">Client Stories</div>
+          <h1 class="section-heading">${config.testimonials.heading}</h1>
+          <p class="section-sub">${config.testimonials.subheading}</p>
+        </div>
+        <div class="testimonials-grid">
+          ${config.testimonials.items.map(t => `
+            <div class="testimonial-card">
+              <div class="testimonial-stars">${stars(t.stars)}</div>
+              <p class="testimonial-text">"${t.text}"</p>
+              <div class="testimonial-author">
+                <div class="testimonial-avatar">${initials(t.name)}</div>
+                <div>
+                  <div class="testimonial-name">${t.name}</div>
+                  <div class="testimonial-role">${t.role} · ${t.location}</div>
+                  <div class="testimonial-program">${t.program}</div>
+                </div>
+              </div>
+            </div>`).join('')}
+        </div>
+      </div>
+    </section>
+    <div class="cta-band">
+      <div class="container">
+        <h2 class="section-heading" style="margin-bottom:1rem">Ready to write your own story?</h2>
+        <p>Join 450+ women who stopped dieting and started living.</p>
+        <a href="${config.site.bookingLink}" target="_blank" class="btn btn-white">${config.site.bookingLabel}</a>
+      </div>
+    </div>`;
+}
+
+/* ── BLOG ── */
+function renderBlog() {
+  return `
+    <section>
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label">Journal</div>
+          <h1 class="section-heading">${config.blog.heading}</h1>
+          <p class="section-sub">${config.blog.subheading}</p>
+        </div>
+        <div class="blog-grid">
+          ${config.blog.posts.map(p => `
+            <div class="blog-card">
+              <div class="blog-tag">${p.tag}</div>
+              <div class="blog-title">${p.title}</div>
+              <p class="blog-excerpt">${p.excerpt}</p>
+              <div class="blog-meta">
+                <span>${p.date}</span>
+                <span>·</span>
+                <span>${p.readTime}</span>
+              </div>
+            </div>`).join('')}
+        </div>
+      </div>
+    </section>`;
+}
+
+/* ── CONTACT ── */
+function renderContact() {
+  const c = config.contact;
+  const social = Object.entries(c.social).filter(([k,v]) => v);
+  return `
+    <section>
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label">Contact</div>
+          <h1 class="section-heading">${c.heading}</h1>
+          <p class="section-sub">${c.subheading}</p>
+        </div>
+        <div class="contact-grid">
+          <div>
+            <div class="contact-info-item">
+              <div class="contact-info-icon">✉</div>
+              <div>
+                <div class="contact-info-label">Email</div>
+                <div class="contact-info-val"><a href="mailto:${c.email}">${c.email}</a></div>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-info-icon">☎</div>
+              <div>
+                <div class="contact-info-label">Phone</div>
+                <div class="contact-info-val"><a href="tel:${c.phone}">${c.phone}</a></div>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-info-icon">◎</div>
+              <div>
+                <div class="contact-info-label">Location</div>
+                <div class="contact-info-val">${c.location}</div>
+              </div>
+            </div>
+            <div class="contact-info-item" style="border-bottom:none">
+              <div class="contact-info-icon">◷</div>
+              <div>
+                <div class="contact-info-label">Hours</div>
+                ${c.hours.map(h => `<div class="contact-info-val" style="font-size:0.875rem">${h.days}: <span style="color:var(--muted)">${h.time}</span></div>`).join('')}
+              </div>
+            </div>
+            ${social.length ? `
+              <div style="margin-top:1.5rem">
+                <div class="contact-info-label" style="margin-bottom:0.75rem">Follow along</div>
+                <div class="social-links">
+                  ${social.map(([k,v]) => `
+                    <a href="${v}" target="_blank" class="social-link" title="${k}">
+                      ${k === 'instagram' ? 'IG' : k === 'facebook' ? 'FB' : k === 'pinterest' ? 'PT' : k === 'linkedin' ? 'LI' : k.slice(0,2).toUpperCase()}
+                    </a>`).join('')}
+                </div>
+              </div>` : ''}
+          </div>
+          <div>
+            <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:2.5rem">
+              <div style="font-family:var(--serif);font-size:1.3rem;margin-bottom:0.4rem;color:var(--text)">${c.formHeading}</div>
+              <p style="font-size:0.875rem;color:var(--muted);margin-bottom:2rem">${c.formSubheading}</p>
+              <div class="contact-form">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label">First name</label>
+                    <input class="form-input" type="text" placeholder="Your first name" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Last name</label>
+                    <input class="form-input" type="text" placeholder="Your last name" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Email address</label>
+                  <input class="form-input" type="email" placeholder="you@example.com" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">I'm interested in</label>
+                  <select class="form-input">
+                    <option value="">Select a program...</option>
+                    ${config.services.items.map(s => `<option>${s.title}</option>`).join('')}
+                    <option>Just saying hello</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Your message</label>
+                  <textarea class="form-input" placeholder="Tell me a little about your health history and what you're looking for..."></textarea>
+                </div>
+                <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="handleFormSubmit(this)">Send message</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>`;
+}
+
+function handleFormSubmit(btn) {
+  btn.textContent = 'Message sent ✓';
+  btn.style.background = 'var(--accent-dark)';
+  btn.disabled = true;
+}
+
+function getDefaultConfig() {
+  return {
+    site: { title: 'Nourish with Naomi', logo: 'Nourish with Naomi', tagline: 'Food should heal you, not exhaust you', bookingLink: '#', bookingLabel: 'Book a free call', favicon: '✦' },
+    theme: { preset: 'blush', presets: { blush: { accent: '#c4616b', accentLight: '#fdf3f3', accentDark: '#8f3d45', accentMid: '#d98990', text: '#1a1a1a', muted: '#6b5a5b', bg: '#ffffff', surface: '#fdf9f9', navBg: '#ffffff', heroPattern: 'radial-gradient(ellipse at 80% 20%, #f9d7da 0%, transparent 60%)', name: 'Blush Rose' } } },
+    nav: { links: [{label:'Home',page:'home'},{label:'About',page:'about'},{label:'Programs',page:'services'},{label:'Contact',page:'contact'}], ctaLabel: 'Book a free call' },
+    home: { hero: { badge: 'Registered Dietitian', headline: 'Food should heal you,\nnot exhaust you', subheadline: 'Nutrition coaching for women done with diets.', primaryCta: 'Book a free call', secondaryCta: 'See my programs', stats: [{number:'450+',label:'Women nourished'},{number:'9 yrs',label:'Experience'},{number:'4.9★',label:'Rating'}] }, featuredServices: [0,1,2], showTestimonials: true, testimonialCount: 3 },
+    about: { heading: 'The dietitian who gets it', name: 'Naomi Chen, RD', role: 'Registered Dietitian & Gut Health Coach', bio1: 'Your story here.', bio2: '', bio3: '', credentials: ['Registered Dietitian (RD)'], values: [{icon:'◎',label:'No more dieting',description:'Freedom with food.'},{icon:'◈',label:'Root cause first',description:'Whole picture approach.'},{icon:'◇',label:'Real life, real food',description:'Practical and sustainable.'}] },
+    services: { heading: 'Ways we can work together', subheading: 'Built around your body and your life', items: [{icon:'◎',title:'Gut Reset Program',description:'Heal your gut.',duration:'12 weeks',sessions:'12 sessions',price:'From $1,800',includes:['Weekly sessions']},{icon:'◈',title:'Hormone Balance',description:'Eat for your hormones.',duration:'8 weeks',sessions:'8 sessions',price:'From $1,200',includes:['Bi-weekly calls']},{icon:'◇',title:'Intuitive Eating',description:'Stop dieting forever.',duration:'6 weeks',sessions:'6 sessions',price:'From $897',includes:['Weekly calls']},{icon:'◉',title:'Monthly Nourishment',description:'Ongoing support.',duration:'Monthly',sessions:'4/month',price:'From $497/mo',includes:['Weekly check-ins']},{icon:'◆',title:'Free Nourishment Call',description:'Let\'s talk.',duration:'30 min',sessions:'1 call',price:'Free',includes:['No obligation']}] },
+    testimonials: { heading: 'What my clients say', subheading: 'Real women. Real food. Real results.', items: [{name:'Jasmine R.',location:'Austin, TX',role:'Teacher',stars:5,text:'Finally free from dieting.',program:'Gut Reset Program'},{name:'Maya T.',location:'Denver, CO',role:'Manager',stars:5,text:'My PCOS is finally manageable.',program:'Hormone Balance Coaching'},{name:'Serena W.',location:'Portland, OR',role:'Therapist',stars:5,text:'Life changing approach.',program:'Gut Reset Program'}] },
+    blog: { heading: 'Honest nutrition writing', subheading: 'Science-backed, shame-free reads', posts: [{title:'Why your gut affects everything',excerpt:'Bloating, brain fog, skin breakouts.',date:'March 2026',readTime:'7 min',tag:'Gut Health'},{title:'Eating for your cycle',excerpt:'Cycle syncing made simple.',date:'March 2026',readTime:'6 min',tag:'Hormones'}] },
+    contact: { heading: 'Let\'s start the conversation', subheading: 'I\'d love to hear from you', email: 'hello@nourishwithnaomi.com', phone: '(512) 555-0241', location: 'Austin, TX', hours: [{days:'Mon–Thu',time:'9am–5pm'},{days:'Fri',time:'9am–1pm'}], social: { instagram: '', facebook: '', pinterest: '', linkedin: '' }, formHeading: 'Send a message', formSubheading: 'I reply within 24 hours' },
+    footer: { tagline: 'Helping women heal their relationship with food.', copyright: '© 2026 Nourish with Naomi. All rights reserved.' }
+  };
+}
+
+init();
+</script>
+</body>
+</html>

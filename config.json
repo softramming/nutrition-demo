@@ -1,0 +1,315 @@
+{
+  "site": {
+    "title": "Nourish with Naomi",
+    "tagline": "Food should heal you, not exhaust you",
+    "description": "1-on-1 nutrition coaching and gut health programs for women who are done with diets and ready to feel good in their bodies again.",
+    "logo": "Nourish with Naomi",
+    "favicon": "✦",
+    "url": "www.nourishwithnaomi.com",
+    "bookingLink": "https://calendly.com/yourbusiness",
+    "bookingLabel": "Book a free call"
+  },
+
+  "theme": {
+    "preset": "blush",
+    "presets": {
+      "sage": {
+        "accent": "#3a7d5e",
+        "accentLight": "#f0f7f2",
+        "accentDark": "#2a5c44",
+        "accentMid": "#6aab8a",
+        "text": "#1a1a1a",
+        "muted": "#5a6b63",
+        "bg": "#ffffff",
+        "surface": "#f7faf8",
+        "navBg": "#ffffff",
+        "heroPattern": "radial-gradient(ellipse at 80% 20%, #d4eddf 0%, transparent 60%)",
+        "name": "Sage Green"
+      },
+      "blush": {
+        "accent": "#c4616b",
+        "accentLight": "#fdf3f3",
+        "accentDark": "#8f3d45",
+        "accentMid": "#d98990",
+        "text": "#1a1a1a",
+        "muted": "#6b5a5b",
+        "bg": "#ffffff",
+        "surface": "#fdf9f9",
+        "navBg": "#ffffff",
+        "heroPattern": "radial-gradient(ellipse at 80% 20%, #f9d7da 0%, transparent 60%)",
+        "name": "Blush Rose"
+      },
+      "ocean": {
+        "accent": "#2563a8",
+        "accentLight": "#eff6ff",
+        "accentDark": "#1a4a82",
+        "accentMid": "#5b8fd4",
+        "text": "#1a1a1a",
+        "muted": "#4a5a6b",
+        "bg": "#ffffff",
+        "surface": "#f5f9ff",
+        "navBg": "#ffffff",
+        "heroPattern": "radial-gradient(ellipse at 80% 20%, #c8ddf5 0%, transparent 60%)",
+        "name": "Ocean Blue"
+      },
+      "gold": {
+        "accent": "#a07850",
+        "accentLight": "#faf5f0",
+        "accentDark": "#7a5a38",
+        "accentMid": "#c4a47a",
+        "text": "#1a1a1a",
+        "muted": "#6b5a40",
+        "bg": "#ffffff",
+        "surface": "#fdf9f5",
+        "navBg": "#ffffff",
+        "heroPattern": "radial-gradient(ellipse at 80% 20%, #f0dfc8 0%, transparent 60%)",
+        "name": "Warm Gold"
+      },
+      "lavender": {
+        "accent": "#7c5cbf",
+        "accentLight": "#f3f0fa",
+        "accentDark": "#5a3d9a",
+        "accentMid": "#a68fd4",
+        "text": "#1a1a1a",
+        "muted": "#5a4a6b",
+        "bg": "#ffffff",
+        "surface": "#f8f5fd",
+        "navBg": "#ffffff",
+        "heroPattern": "radial-gradient(ellipse at 80% 20%, #ddd0f5 0%, transparent 60%)",
+        "name": "Soft Lavender"
+      },
+      "midnight": {
+        "accent": "#7eb8a4",
+        "accentLight": "#1e3a32",
+        "accentDark": "#a8d4c4",
+        "accentMid": "#5a9c88",
+        "text": "#f0f4f2",
+        "muted": "#9ab5ac",
+        "bg": "#0f1f1a",
+        "surface": "#162820",
+        "navBg": "#0f1f1a",
+        "heroPattern": "radial-gradient(ellipse at 80% 20%, #1e3a32 0%, transparent 60%)",
+        "name": "Midnight Forest"
+      }
+    }
+  },
+
+  "nav": {
+    "links": [
+      { "label": "Home", "page": "home" },
+      { "label": "About", "page": "about" },
+      { "label": "Programs", "page": "services" },
+      { "label": "Testimonials", "page": "testimonials" },
+      { "label": "Blog", "page": "blog" },
+      { "label": "Contact", "page": "contact" }
+    ],
+    "ctaLabel": "Book a free call"
+  },
+
+  "home": {
+    "hero": {
+      "badge": "Registered Dietitian & Gut Health Coach · Austin, TX",
+      "headline": "Food should heal you,\nnot exhaust you",
+      "subheadline": "1-on-1 nutrition coaching for women who are tired of diets that don't work. Let's find a way of eating that actually fits your body, your hormones, and your real life.",
+      "primaryCta": "Book a free call",
+      "secondaryCta": "See my programs",
+      "stats": [
+        { "number": "450+", "label": "Women nourished" },
+        { "number": "9 yrs", "label": "Experience" },
+        { "number": "4.9★", "label": "Average rating" }
+      ]
+    },
+    "featuredServices": [0, 1, 2],
+    "showTestimonials": true,
+    "testimonialCount": 3
+  },
+
+  "about": {
+    "heading": "The dietitian who gets it",
+    "name": "Naomi Chen, RD",
+    "role": "Registered Dietitian & Gut Health Coach",
+    "bio1": "I spent years telling my clients what not to eat — and watching them come back six months later more frustrated than before. The restriction playbook wasn't working, and I knew it. That's when I stopped counting and started listening.",
+    "bio2": "In 2015 I rebuilt my entire practice around a simple idea: your body is not the problem. Chronic dieting, hormonal chaos, gut dysfunction, and burnout from trying to be perfect — those are the problems. Once we address the root, food becomes easy.",
+    "bio3": "I'm a registered dietitian specialising in gut health, hormone balance, and intuitive eating for women. I've worked with women at every stage of life — postpartum, perimenopause, post-diet-culture — and my approach is always the same: science-backed, shame-free, and built around your actual life.",
+    "image": "",
+    "credentials": [
+      "Registered Dietitian (RD) — Academy of Nutrition and Dietetics",
+      "Certified Intuitive Eating Counselor (CIEC)",
+      "Gut Health & Microbiome Specialist — Monash University",
+      "Featured in Well+Good, Healthline, and MindBodyGreen"
+    ],
+    "values": [
+      { "icon": "◎", "label": "No more dieting", "description": "Restriction creates obsession. We build freedom with food, not rules." },
+      { "icon": "◈", "label": "Root cause first", "description": "Hormones, gut health, stress, sleep — we look at the whole picture, not just the plate." },
+      { "icon": "◇", "label": "Real life, real food", "description": "I don't do meal plans that require you to cook for three hours. I meet you exactly where your life is." }
+    ]
+  },
+
+  "services": {
+    "heading": "Ways we can work together",
+    "subheading": "Every program is built around your body, your goals, and your real life",
+    "items": [
+      {
+        "icon": "◎",
+        "title": "Gut Reset Program",
+        "description": "A comprehensive 12-week 1-on-1 program to heal your gut, eliminate bloating and fatigue, and rebuild your relationship with food from the inside out. This is my most transformative offering — and the one clients say changed everything.",
+        "duration": "12 weeks",
+        "sessions": "12 sessions",
+        "price": "From $1,800",
+        "includes": ["Weekly 60-min private sessions", "Full gut health assessment", "Personalised eating framework", "Lab result review & interpretation", "24/7 messaging support", "Recipe library access", "30-day post-program check-in"]
+      },
+      {
+        "icon": "◈",
+        "title": "Hormone Balance Coaching",
+        "description": "An 8-week deep dive into eating for your hormones. Designed for women dealing with PMS, PCOS, perimenopause, thyroid issues, or just feeling off — this program uses food as medicine to bring your body back into balance.",
+        "duration": "8 weeks",
+        "sessions": "8 sessions",
+        "price": "From $1,200",
+        "includes": ["Bi-weekly 60-min coaching calls", "Hormone-focused nutrition plan", "Cycle syncing food guide", "Supplement recommendations", "Email support between sessions", "Symptom tracking workbook"]
+      },
+      {
+        "icon": "◇",
+        "title": "Intuitive Eating Jumpstart",
+        "description": "A 6-week program for women who want to stop dieting forever and learn to trust their bodies again. We work through the 10 principles of intuitive eating and build a personalised food peace framework that actually lasts.",
+        "duration": "6 weeks",
+        "sessions": "6 sessions",
+        "price": "From $897",
+        "includes": ["Weekly 50-min coaching calls", "Intuitive eating workbook", "Hunger & fullness journal", "Mindful eating practices", "Body image support resources", "Community forum access"]
+      },
+      {
+        "icon": "◉",
+        "title": "Monthly Nourishment",
+        "description": "Ongoing monthly nutrition support for women who've done the foundational work and want consistent accountability, seasonal eating updates, and someone in their corner as life keeps changing. Flexible and always personalised.",
+        "duration": "Monthly",
+        "sessions": "4 sessions/month",
+        "price": "From $497/mo",
+        "includes": ["Weekly 30-min check-in calls", "Monthly nutrition review", "Seasonal recipe packs", "Grocery list templates", "Between-session messaging", "Cancel anytime"]
+      },
+      {
+        "icon": "◆",
+        "title": "Free Nourishment Call",
+        "description": "Not sure which program fits your situation? Book a free 30-minute call. We'll talk about where you are, what's not working, and what a personalised approach could look like for you. Zero pressure, zero pitch.",
+        "duration": "30 minutes",
+        "sessions": "1 call",
+        "price": "Free",
+        "includes": ["Discuss your health history", "Explore your food relationship", "Learn about all programs", "Get honest guidance", "No obligation, ever"]
+      }
+    ]
+  },
+
+  "testimonials": {
+    "heading": "What my clients say",
+    "subheading": "Real women. Real food. Real results.",
+    "items": [
+      {
+        "name": "Jasmine R.",
+        "location": "Austin, TX",
+        "role": "Teacher & Mom of 2",
+        "stars": 5,
+        "text": "I had tried every diet — keto, paleo, calorie counting — and I was exhausted and more confused about food than ever. Naomi was the first person who didn't give me another list of rules. Six months later I eat freely, my bloating is gone, and I finally feel at home in my body.",
+        "program": "Gut Reset Program"
+      },
+      {
+        "name": "Maya T.",
+        "location": "Denver, CO",
+        "role": "Marketing Manager",
+        "stars": 5,
+        "text": "My PCOS had me convinced I'd have to fight my body forever. Naomi showed me that eating for my cycle wasn't restrictive — it was actually the most freedom I'd ever felt around food. My energy is back, my skin cleared up, and my periods are regular for the first time in years.",
+        "program": "Hormone Balance Coaching"
+      },
+      {
+        "name": "Serena W.",
+        "location": "Portland, OR",
+        "role": "Therapist",
+        "stars": 5,
+        "text": "As a therapist I thought I understood the mental side of eating — but Naomi helped me see the physiological piece I was missing. The gut-brain connection work we did together was genuinely life-changing. I sleep better, my anxiety is lower, and food stress is basically gone.",
+        "program": "Gut Reset Program"
+      },
+      {
+        "name": "Priya A.",
+        "location": "Chicago, IL",
+        "role": "Software Engineer",
+        "stars": 5,
+        "text": "I came to Naomi burned out on wellness content and just wanting someone to tell me what was actually true. She cut through the noise and gave me a framework that was simple, flexible, and completely changed how I eat. Three months in, I've lost 15 pounds without thinking about it.",
+        "program": "Intuitive Eating Jumpstart"
+      },
+      {
+        "name": "Aisha M.",
+        "location": "New York, NY",
+        "role": "Nurse Practitioner",
+        "stars": 5,
+        "text": "I know enough about nutrition to be dangerous — which meant I'd been using that knowledge to be overly restrictive with myself. Naomi helped me use that same knowledge to finally be kind to myself instead. The Monthly Nourishment program keeps me grounded and honest.",
+        "program": "Monthly Nourishment"
+      },
+      {
+        "name": "Chloe B.",
+        "location": "Nashville, TN",
+        "role": "Entrepreneur",
+        "stars": 5,
+        "text": "I almost cancelled my free call because I didn't think I was 'sick enough' to need a dietitian. Naomi helped me understand that you don't have to be in a health crisis to deserve support. The Hormone Balance program gave me my energy back and helped me grow my business — I truly believe they're connected.",
+        "program": "Hormone Balance Coaching"
+      }
+    ]
+  },
+
+  "blog": {
+    "heading": "Honest nutrition writing",
+    "subheading": "Science-backed, shame-free reads on gut health, hormones, and building a real food life",
+    "posts": [
+      {
+        "title": "Why your gut health affects everything (and what to do about it)",
+        "excerpt": "Bloating, brain fog, skin breakouts, anxiety — these aren't separate problems. They're often the same root cause. Here's what your gut is actually telling you.",
+        "date": "March 22, 2026",
+        "readTime": "7 min read",
+        "tag": "Gut Health"
+      },
+      {
+        "title": "Eating for your cycle: a beginner's guide to cycle syncing",
+        "excerpt": "Your nutritional needs shift throughout your month. Here's how to eat in a way that works with your hormones instead of against them — without adding more rules.",
+        "date": "March 14, 2026",
+        "readTime": "6 min read",
+        "tag": "Hormones"
+      },
+      {
+        "title": "The problem with 'clean eating' (and what to do instead)",
+        "excerpt": "Clean eating sounds healthy. But for many women it's the beginning of a complicated, anxious relationship with food. Here's the reframe that changes everything.",
+        "date": "March 5, 2026",
+        "readTime": "5 min read",
+        "tag": "Food Freedom"
+      },
+      {
+        "title": "5 foods that actually help with PMS (backed by science)",
+        "excerpt": "Forget miracle supplements. The most powerful PMS tools are in your kitchen. Here's what the research says and how to put it into practice without overhauling your whole diet.",
+        "date": "February 20, 2026",
+        "readTime": "5 min read",
+        "tag": "Hormones"
+      }
+    ]
+  },
+
+  "contact": {
+    "heading": "Let's start the conversation",
+    "subheading": "Whether you're ready to begin or just have questions — I'd love to hear from you",
+    "email": "hello@nourishwithnaomi.com",
+    "phone": "(512) 555-0241",
+    "location": "Austin, TX — and worldwide via Zoom",
+    "hours": [
+      { "days": "Monday – Thursday", "time": "9am – 5pm CST" },
+      { "days": "Friday", "time": "9am – 1pm CST" },
+      { "days": "Weekends", "time": "Closed" }
+    ],
+    "social": {
+      "instagram": "https://instagram.com/nourishwithnaomi",
+      "facebook": "https://facebook.com/nourishwithnaomi",
+      "pinterest": "https://pinterest.com/nourishwithnaomi",
+      "linkedin": "https://linkedin.com/in/nourishwithnaomi"
+    },
+    "formHeading": "Send a message",
+    "formSubheading": "I read every message personally and reply within 24 hours"
+  },
+
+  "footer": {
+    "tagline": "Helping women heal their relationship with food — one meal, one body, one conversation at a time.",
+    "copyright": "© 2026 Nourish with Naomi. All rights reserved."
+  }
+}
